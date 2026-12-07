@@ -185,19 +185,19 @@ Dokumentasi hasil pengujian Web Admin dan tampilan detail notifikasi dapat ditam
 
 **1. Tampilan Web Admin dan Pengiriman Notifikasi**
 
-<p align="center"> <img src="lib/screenshots/dashboard.png" width="280"> </p>
+<p align="center"> <img src="lib/screenshots/dashboard.png" width="750"> </p>
 
 **2. Tampilan Daftar Users**
 
-<p align="center"> <img src="lib/screenshots/users.png" width="280"> </p>
+<p align="center"> <img src="lib/screenshots/users.png" width="750"> </p>
 
 **3. Tampilan Daftar Devices**
 
-<p align="center"> <img src="lib/screenshots/devices.png" width="280"> </p>
+<p align="center"> <img src="lib/screenshots/devices.png" width="750"> </p>
 
 **4. Tampilan Riwayat Notifikasi**
 
-<p align="center"> <img src="lib/screenshots/riwayat.png" width="280"> </p>
+<p align="center"> <img src="lib/screenshots/riwayat.png" width="750"> </p>
 
 **5. Tampilan Panel Notifikasi**
 
