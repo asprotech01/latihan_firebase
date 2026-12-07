@@ -134,11 +134,18 @@ class NotificationService {
     );
   }
 
-  /// Gabungkan title, body, dan data menjadi satu Map.
+  /// Gabungkan title, body, notification image, dan data menjadi satu Map.
   static Map<String, dynamic> _messageToMap(RemoteMessage message) {
+    final imageUrl =
+        message.notification?.android?.imageUrl ??
+        message.notification?.apple?.imageUrl;
+
     return {
       'title': message.notification?.title ?? '-',
       'body': message.notification?.body ?? '-',
+
+      if (imageUrl != null && imageUrl.isNotEmpty) 'image_url': imageUrl,
+
       ...message.data,
     };
   }
