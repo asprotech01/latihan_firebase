@@ -53,11 +53,11 @@ Pengujian pengiriman push notification dilakukan menggunakan Postman melalui Fir
 
 **Request pengiriman notifikasi:**
 
-\<p align="center"> \<img src="lib/screenshots/1.png" width="750"> \</p>
+<p align="center"> \<img src="lib/screenshots/1.png" width="750"> </p>
 
 **Hasil notifikasi pada aplikasi:**
 
-\<p align="center"> \<img src="lib/screenshots/1_1.jpeg" width="280"> \</p>
+<p align="center"> \<img src="lib/screenshots/1_1.jpeg" width="280"> </p>
 
 ### 2. Pengiriman Notifikasi Menggunakan Backend PHP
 
@@ -65,17 +65,17 @@ Pengiriman notifikasi dilakukan melalui halaman Backend PHP yang terintegrasi de
 
 **Tampilan Backend PHP:**
 
-\<p align="center"> \<img src="lib/screenshots/2.png" width="450"> \</p>
+<p align="center"> \<img src="lib/screenshots/2.png" width="450"> </p>
 
 **Hasil notifikasi pada aplikasi:**
 
-\<p align="center"> \<img src="lib/screenshots/2_2.jpeg" width="280"> \</p>
+<p align="center"> \<img src="lib/screenshots/2_2.jpeg" width="280"> </p>
 
 ### 3. Notifikasi pada Notification Panel
 
 Notifikasi yang dikirim melalui Postman dan Backend PHP ditampilkan pada notification panel perangkat Android.
 
-\<p align="center"> \<img src="lib/screenshots/3.jpeg" width="280"> \</p>
+<p align="center"> \<img src="lib/screenshots/3.jpeg" width="280"> </p>
 
 ## Kesimpulan Pertemuan 8
 
@@ -185,31 +185,31 @@ Dokumentasi hasil pengujian Web Admin dan tampilan detail notifikasi dapat ditam
 
 **1. Tampilan Web Admin dan Pengiriman Notifikasi**
 
-\<p align="center"> \<img src="lib/screenshots/dashboard.png" width="280"> \</p>
+<p align="center"> \<img src="lib/screenshots/dashboard.png" width="280"> </p>
 
 **2. Tampilan Daftar Users**
 
-\<p align="center"> \<img src="lib/screenshots/users.png" width="280"> \</p>
+<p align="center"> \<img src="lib/screenshots/users.png" width="280"> </p>
 
 **3. Tampilan Daftar Devices**
 
-\<p align="center"> \<img src="lib/screenshots/devices.png" width="280"> \</p>
+<p align="center"> \<img src="lib/screenshots/devices.png" width="280"> </p>
 
 **4. Tampilan Riwayat Notifikasi**
 
-\<p align="center"> \<img src="lib/screenshots/riwayat.png" width="280"> \</p>
+<p align="center"> \<img src="lib/screenshots/riwayat.png" width="280"> </p>
 
 **5. Tampilan Panel Notifikasi**
 
-\<p align="center"> \<img src="lib/screenshots/panel.jpeg" width="280"> \</p>
+<p align="center"> \<img src="lib/screenshots/panel.jpeg" width="280"> </p>
 
 **6. Tampilan Detail Notifikasi**
 
-\<p align="center"> \<img src="lib/screenshots/detail1.jpeg" width="280"> \</p>
+<p align="center"> \<img src="lib/screenshots/detail1.jpeg" width="280"> </p>
 
 **7. Tombol Aksi dan Deskripsi Pengumuman**
 
-\<p align="center"> \<img src="lib/screenshots/detail2.jpeg" width="280"> \</p>
+<p align="center"> \<img src="lib/screenshots/detail2.jpeg" width="280"> </p>
 
 ## Kesimpulan Pertemuan 9
 
