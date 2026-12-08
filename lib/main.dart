@@ -3,7 +3,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:trial_firebase/notification_service.dart';
-import 'package:trial_firebase/fcm_token_card.dart';
+import 'package:trial_firebase/screens/dashboard_screen.dart';
 
 import 'firebase_options.dart';
 
@@ -54,7 +54,10 @@ class AuthWrapper extends StatelessWidget {
         }
         // Jika terdapat data user (sudah login), tampilkan halaman info
         if (snapshot.hasData) {
-          return UserInfoScreen(user: snapshot.data!);
+          return DashboardScreen(
+            key: ValueKey(snapshot.data!.uid), // ganti akun → layar baru
+            user: snapshot.data!,
+          );
         }
         // Jika tidak ada data user, tampilkan halaman login
         return const LoginScreen();
@@ -161,92 +164,3 @@ class _LoginScreenState extends State<LoginScreen> {
 }
 
 /// Halaman Informasi User
-class UserInfoScreen extends StatelessWidget {
-  final User user;
-
-  const UserInfoScreen({Key? key, required this.user}) : super(key: key);
-
-  Future<void> _logout() async {
-    await FirebaseAuth.instance.signOut();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Dashboard User'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.logout),
-            onPressed: _logout,
-            tooltip: 'Logout',
-          ),
-        ],
-      ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              CircleAvatar(
-                radius: 60,
-                backgroundColor: const Color.fromARGB(255, 255, 0, 0),
-                child: CircleAvatar(
-                  radius: 57,
-                  backgroundColor: Colors.white,
-                  backgroundImage:
-                      user.photoURL != null && user.photoURL!.isNotEmpty
-                      ? NetworkImage(user.photoURL!)
-                      : null,
-                  child: user.photoURL == null || user.photoURL!.isEmpty
-                      ? const Icon(Icons.person, size: 65, color: Colors.blue)
-                      : null,
-                ),
-              ),
-              const SizedBox(height: 16), // <-- BARU
-              const FcmTokenCard(), // <-- BARU
-
-              const SizedBox(height: 24),
-              const Text(
-                'Login Berhasil!',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 16),
-              Card(
-                elevation: 4,
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'UID: ${user.uid}',
-                        style: const TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        'Display Name: ${user.displayName ?? "Namanya Kosong"}',
-                      ),
-                      const SizedBox(height: 8),
-                      Text('Email: ${user.email ?? "Tidak ada email"}'),
-                      const SizedBox(height: 8),
-                      Text(
-                        'Email Terverifikasi: ${user.emailVerified ? "Ya" : "Tidak"}',
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        'Terakhir Login: ${user.metadata.lastSignInTime.toString()}',
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
