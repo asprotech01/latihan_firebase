@@ -221,6 +221,165 @@ Pengembangan ini membuat sistem notifikasi lebih fleksibel karena admin dapat me
 
 ---
 
+---
+
+# Pertemuan 10- Pengembangan Profil Pengguna, Manajemen Device, dan Pengujian Push Notification
+
+Pada pertemuan ini, aplikasi Flutter dan Web Admin dikembangkan lebih lanjut dengan menambahkan pengelolaan profil pengguna, pemantauan perangkat yang terdaftar, serta pengujian alur push notification secara menyeluruh.
+
+Pengembangan ini menghubungkan data pengguna pada aplikasi Flutter dengan informasi yang ditampilkan pada Web Admin. Pengujian juga dilakukan untuk memastikan proses pengiriman, penerimaan, penyimpanan, dan pembacaan notifikasi berjalan sesuai fungsi.
+
+## Fitur dan Pengembangan
+
+### 1. Profil Pengguna
+
+Pengguna dapat melengkapi dan memperbarui informasi profil melalui aplikasi Flutter.
+
+Data profil yang diuji meliputi:
+
+- NIM.
+- Program studi.
+- Angkatan.
+
+Setelah data disimpan, aplikasi kembali ke Dashboard dan informasi profil ditampilkan pada aplikasi. Data yang sama juga dapat dilihat melalui halaman Data User pada Web Admin.
+
+**Tampilan Dashboard sebelum profil dilengkapi**
+
+<p align="center">
+  <img src="lib/screenshots/pertemuan11/1.jpeg" width="280" alt="Dashboard sebelum profil dilengkapi">
+</p>
+
+**Tampilan profil setelah dilengkapi**
+
+<p align="center">
+  <img src="lib/screenshots/pertemuan11/4.jpeg" width="280" alt="Profil pengguna setelah dilengkapi">
+</p>
+
+### 2. Manajemen Data User pada Web Admin
+
+Web Admin menyediakan halaman Data User untuk melihat daftar pengguna yang terdaftar pada aplikasi.
+
+Informasi pengguna yang ditampilkan digunakan untuk memeriksa apakah data profil yang disimpan melalui aplikasi Flutter telah tersinkronisasi dengan backend.
+
+<p align="center">
+  <img src="lib/screenshots/pertemuan11/2.png" width="750" alt="Halaman Data User">
+</p>
+
+<p align="center">
+  <img src="lib/screenshots/pertemuan11/5.png" width="750" alt="Data User setelah profil diperbarui">
+</p>
+
+### 3. Manajemen dan Pemantauan Device
+
+Web Admin menyediakan halaman Device untuk melihat perangkat yang terdaftar dan terhubung dengan akun pengguna.
+
+Informasi perangkat digunakan untuk memastikan perangkat Android telah terdaftar sehingga dapat menjadi target pengiriman push notification.
+
+<p align="center">
+  <img src="lib/screenshots/pertemuan11/3.png" width="750" alt="Daftar device">
+</p>
+
+<p align="center">
+  <img src="lib/screenshots/pertemuan11/13.png" width="750" alt="Tampilan pengelolaan device">
+</p>
+
+### 4. Pengiriman Push Notification melalui Web Admin
+
+Admin dapat memilih pengguna tujuan dan mengirim notifikasi melalui halaman Web Admin. Pengujian dilakukan untuk memastikan backend memproses permintaan dan mengirimkan notifikasi kepada perangkat yang sesuai.
+
+<p align="center">
+  <img src="lib/screenshots/pertemuan11/6.png" width="750" alt="Form pengiriman notifikasi">
+</p>
+
+<p align="center">
+  <img src="lib/screenshots/pertemuan11/10.png" width="750" alt="Halaman pengiriman atau daftar penerima notifikasi">
+</p>
+
+<p align="center">
+  <img src="lib/screenshots/pertemuan11/12.png" width="750" alt="Hasil pengujian pengiriman notifikasi">
+</p>
+
+### 5. Penerimaan Notifikasi pada Aplikasi Flutter
+
+Pengujian penerimaan notifikasi dilakukan ketika aplikasi berada dalam beberapa kondisi, yaitu foreground, background, dan terminated.
+
+Pada kondisi foreground, notifikasi ditampilkan ketika aplikasi sedang terbuka. Pada kondisi background atau terminated, notifikasi dapat diterima melalui notification panel perangkat Android.
+
+<p align="center">
+  <img src="lib/screenshots/pertemuan11/7.jpeg" width="280" alt="Aplikasi saat menerima notifikasi">
+</p>
+
+<p align="center">
+  <img src="lib/screenshots/pertemuan11/8.jpeg" width="280" alt="Notifikasi pada notification panel">
+</p>
+
+### 6. Kotak Masuk dan Detail Notifikasi
+
+Aplikasi menyediakan halaman Kotak Masuk untuk menampilkan notifikasi yang telah diterima. Notifikasi yang belum dibaca ditampilkan dengan penanda visual yang berbeda.
+
+Pengguna dapat membuka salah satu notifikasi untuk melihat halaman Detail Notifikasi beserta informasi yang dikirim oleh admin.
+
+<p align="center">
+  <img src="lib/screenshots/pertemuan11/9.jpeg" width="280" alt="Halaman Kotak Masuk">
+</p>
+
+<p align="center">
+  <img src="lib/screenshots/pertemuan11/8_1.jpeg" width="280" alt="Halaman Detail Notifikasi">
+</p>
+
+### 7. Validasi Profil dan Penanganan Kondisi Sistem
+
+Pengujian juga mencakup validasi NIM agar satu NIM tidak dapat digunakan oleh lebih dari satu pengguna. Jika NIM telah terdaftar, sistem diharapkan menampilkan pesan kesalahan dengan status HTTP 409.
+
+Selain itu, dilakukan pemeriksaan ketika backend tidak tersedia. Aplikasi diharapkan menampilkan kondisi error dan menyediakan tindakan untuk mencoba kembali setelah server aktif.
+
+Dokumentasi proses pengujian dan pemeriksaan kode:
+
+<p align="center">
+  <img src="lib/screenshots/pertemuan11/11.png" width="750" alt="Pengujian validasi data pengguna">
+</p>
+
+<p align="center">
+  <img src="lib/screenshots/pertemuan11/13_1.png" width="750" alt="Pemeriksaan kode dan hasil pengujian">
+</p>
+
+<p align="center">
+  <img src="lib/screenshots/pertemuan11/14.png" width="750" alt="Form dan hasil pengujian Web Admin">
+</p>
+
+## Checklist Pengujian
+
+Pengujian dilakukan berdasarkan skenario berikut untuk memastikan integrasi aplikasi Flutter, backend, database, Web Admin, dan Firebase Cloud Messaging berjalan dengan baik.
+
+| No. | Langkah Pengujian                                                                                    | Hasil yang Diharapkan                                                                                                          |
+| --- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | Login di aplikasi                                                                                    | Dashboard tampil dan kartu oranye **"Lengkapi profil Anda"** muncul.                                                           |
+| 2   | Web → **Data User**                                                                                  | User yang sedang login muncul dengan 1 device.                                                                                 |
+| 3   | Web → **Device**                                                                                     | Device pengguna muncul dengan platform `android`.                                                                              |
+| 4   | Aplikasi → Ubah profil → isi NIM, prodi, dan angkatan → Simpan                                       | Kembali ke Dashboard dan data profil terisi.                                                                                   |
+| 5   | Web → **Data User** → refresh                                                                        | NIM dan prodi terlihat pada Web Admin.                                                                                         |
+| 6   | Web → **Kirim Notifikasi** → pilih user → Kirim                                                      | Hasil menampilkan **"Push berhasil: 1"**.                                                                                      |
+| 7   | Aplikasi dalam kondisi **foreground**                                                                | Notifikasi pop-up tampil dan badge lonceng bertambah.                                                                          |
+| 8   | Ulangi pengiriman pada langkah 6 saat aplikasi dalam kondisi **background**, kemudian **terminated** | Notifikasi muncul di status bar; ketika diklik, aplikasi membuka halaman Detail.                                               |
+| 9   | Aplikasi → ikon lonceng → **Kotak Masuk**                                                            | Semua notifikasi tersedia; notifikasi yang belum dibaca tampil tebal.                                                          |
+| 10  | Buka satu notifikasi, lalu Web → **Riwayat** → Refresh → klik baris notifikasi                       | Status penerima berubah menjadi **"dibaca <waktu>"**.                                                                          |
+| 11  | Isi profil menggunakan NIM yang sama dengan user lain (contoh `2301001` dari `seed.sql`)             | Error **"NIM sudah terdaftar"** muncul di bawah kolom NIM dengan status HTTP 409.                                              |
+| 12  | Matikan backend (`Ctrl+C`) → tarik refresh Kotak Masuk                                               | Layar error dan tombol **"Coba lagi"** muncul. Setelah server dinyalakan kembali, tombol **"Coba lagi"** berhasil memuat data. |
+| 13  | Logout dari aplikasi → Web → **Device**                                                              | Device pengguna yang logout sudah tidak muncul.                                                                                |
+| 14  | Web → kirim notifikasi kepada user yang sudah logout                                                 | Push tidak sampai ke HP, tetapi notifikasi tetap tersimpan di Kotak Masuk dan terlihat setelah login kembali.                  |
+
+## Hasil Pengujian
+
+Checklist di atas digunakan sebagai acuan pengujian fungsional. Kolom checklist pada lembar pengujian dapat ditandai setelah setiap skenario benar-benar dijalankan dan hasil aktualnya sesuai dengan hasil yang diharapkan.
+
+## Kesimpulan Pertemuan 10
+
+Pada pertemuan ini, aplikasi dikembangkan dengan menambahkan pengelolaan profil pengguna dan integrasi data pengguna dengan Web Admin. Admin dapat memantau pengguna serta perangkat yang terdaftar, kemudian mengirim push notification kepada pengguna yang dipilih.
+
+Pengujian dilakukan pada berbagai kondisi aplikasi, termasuk foreground, background, dan terminated. Selain itu, pengujian mencakup Kotak Masuk, status baca notifikasi, validasi NIM, penanganan ketika backend tidak tersedia, serta perilaku notifikasi setelah pengguna logout.
+
+Pengembangan ini memperkuat integrasi antara Flutter, backend, database, Web Admin, dan Firebase Cloud Messaging sehingga alur pengelolaan pengguna dan notifikasi dapat diuji secara menyeluruh.
+
 ## Cara Menjalankan Project
 
 Pastikan Flutter SDK dan konfigurasi Firebase sudah tersedia.
@@ -241,4 +400,4 @@ flutter run
 
 Project ini menunjukkan implementasi Firebase Authentication dan Firebase Cloud Messaging pada aplikasi Flutter, mulai dari autentikasi pengguna, pengelolaan FCM Token, hingga pengembangan sistem pengiriman notifikasi terintegrasi.
 
-Melalui pengembangan pada Pertemuan 8 dan Pertemuan 9, sistem notifikasi tidak hanya menampilkan pesan singkat, tetapi juga mampu menyampaikan informasi yang lebih lengkap dan interaktif melalui poster, deskripsi, serta tombol aksi.
+Melalui pengembangan pada Pertemuan 8, Pertemuan 9, dan Pertemuan 10, sitem mencakup autentikasi, pengelolaan profil dan perangkat, pengiriman notifikasi dinamis, serta pengujian alur notifikasi dari Web Admin hingga aplikasi Flutter.
