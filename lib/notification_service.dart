@@ -1,12 +1,15 @@
+import 'dart:async';
 import 'dart:convert';
+
+import 'package:firebase_auth/firebase_auth.dart';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-
-import 'firebase_options.dart';
-import 'notification_detail_screen.dart';
+import 'package:trial_firebase/api/api_service.dart';
+import 'package:trial_firebase/firebase_options.dart';
+import 'package:trial_firebase/notification_detail_screen.dart';
 
 /// Kunci global Navigator, supaya kita bisa pindah halaman
 /// dari luar widget (misalnya saat notifikasi di-klik).
@@ -32,6 +35,24 @@ class NotificationService {
   static final FlutterLocalNotificationsPlugin _localNotif =
       FlutterLocalNotificationsPlugin();
 
+  /// [Materi 9] Siaran "ada pesan baru masuk saat aplikasi dibuka".
+  /// Dashboard mendengarkan stream ini untuk memperbarui badge kotak masuk.
+  static final StreamController<RemoteMessage> _foregroundController =
+      StreamController<RemoteMessage>.broadcast();
+  static Stream<RemoteMessage> get onForegroundMessage =>
+      _foregroundController.stream;
+
+  /// [Materi 9] Ambil FCM token HP ini (untuk didaftarkan ke backend).
+  static Future<String?> getToken() async {
+    try {
+      // ignore: deprecated_member_use
+      return await _messaging.getToken();
+    } catch (e) {
+      debugPrint('[FCM] Gagal mengambil token: $e');
+      return null;
+    }
+  }
+
   /// Channel Android (Android 8+ wajib punya channel).
   /// ID ini HARUS sama dengan yang ada di AndroidManifest.xml
   /// dan di payload Postman ("channel_id").
@@ -41,8 +62,6 @@ class NotificationService {
     description: 'Channel untuk notifikasi dari Firebase Cloud Messaging',
     importance: Importance.max,
   );
-
-  static get onForegroundMessage => null;
 
   static Future<void> init() async {
     // 1. Minta izin notifikasi (Android 13+ akan muncul dialog izin)
@@ -79,8 +98,16 @@ class NotificationService {
       debugPrint('[FCM] Gagal mengambil token: $e');
     }
     // ignore: deprecated_member_use
-    _messaging.onTokenRefresh.listen((newToken) {
+    _messaging.onTokenRefresh.listen((newToken) async {
       debugPrint('[FCM] TOKEN BARU: $newToken');
+      // [Materi 9] Token berganti → beri tahu backend (jika sedang login)
+      if (FirebaseAuth.instance.currentUser != null) {
+        try {
+          await ApiService.registerDevice(newToken);
+        } on ApiException catch (e) {
+          debugPrint('[API] Gagal memperbarui token: $e');
+        }
+      }
     });
 
     // 4. Subscribe ke topic "kelas" (untuk kirim ke banyak device sekaligus)
@@ -115,6 +142,7 @@ class NotificationService {
   /// jika aplikasi sedang dibuka, jadi kita tampilkan sendiri.
   static Future<void> _showForegroundNotification(RemoteMessage message) async {
     debugPrint('[FCM] Pesan FOREGROUND: ${message.notification?.title}');
+    _foregroundController.add(message); // [Materi 9]
     final notification = message.notification;
     if (notification == null) return;
 
@@ -136,18 +164,11 @@ class NotificationService {
     );
   }
 
-  /// Gabungkan title, body, notification image, dan data menjadi satu Map.
+  /// Gabungkan title, body, dan data menjadi satu Map.
   static Map<String, dynamic> _messageToMap(RemoteMessage message) {
-    final imageUrl =
-        message.notification?.android?.imageUrl ??
-        message.notification?.apple?.imageUrl;
-
     return {
       'title': message.notification?.title ?? '-',
       'body': message.notification?.body ?? '-',
-
-      if (imageUrl != null && imageUrl.isNotEmpty) 'image_url': imageUrl,
-
       ...message.data,
     };
   }
@@ -167,6 +188,4 @@ class NotificationService {
       WidgetsBinding.instance.addPostFrameCallback((_) => push());
     }
   }
-
-  static Future<Object?> getToken() async {}
 }
